@@ -1,0 +1,99 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Dark Mode)",
+  "micro_theme": "Grid Borders & Retro-Futurism (Terminal Look)",
+  "design_philosophy": {
+    "emotion": "Authority, Control, Objectivity, Tactical Precision",
+    "core_principles": [
+      "Color is Function Only: 95% of the UI is monochrome. Colors like Red, Green, and Warning Yellow exist exclusively to guide action or indicate system/trading states.",
+      "Dense Control Room Grid: Utilize every pixel. Strict grid hierarchy with gap-4 or gap-6. h-full on children to ensure they stretch to match neighbors.",
+      "Technical Readouts: Monospace typography is mandatory for numerical data, tickers, and logs.",
+      "Grid Borders: Expose the skeleton. Use visible, sharp grid borders with border-collapse layouts to give a technical, 'NOC' (Network Operations Center) feel.",
+      "Asymmetry & Tension: Avoid perfectly symmetrical layouts. Use varying column spans (e.g., col-span-4 vs col-span-2) in the dashboard grid."
+    ]
+  },
+  "colors": {
+    "background": "#08080A",
+    "surface": "#121214",
+    "surface_hover": "#1C1C20",
+    "border": "rgba(255, 255, 255, 0.12)",
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#8B8B96",
+      "muted": "#52525B"
+    },
+    "accents": {
+      "primary": "#FFFFFF",
+      "cta_background": "#FFFFFF",
+      "cta_text": "#000000",
+      "signal_buy": "#00E676",
+      "signal_sell": "#FF2A2A",
+      "warning": "#FFD700",
+      "agent_active": "#00E676",
+      "agent_idle": "#52525B",
+      "agent_error": "#FF2A2A",
+      "sentiment_bullish": "#00E676",
+      "sentiment_bearish": "#FF2A2A"
+    }
+  },
+  "typography": {
+    "headings_font": "Chivo",
+    "body_font": "IBM Plex Sans",
+    "mono_font": "JetBrains Mono",
+    "hierarchy": {
+      "h1": "text-3xl sm:text-4xl tracking-tighter font-bold",
+      "h2": "text-xl sm:text-2xl tracking-tight font-semibold",
+      "h3": "text-lg sm:text-xl tracking-tight font-medium",
+      "h4": "text-base tracking-tight font-medium",
+      "body": "text-sm leading-relaxed",
+      "data_label": "text-[10px] uppercase tracking-[0.2em] font-medium text-secondary",
+      "terminal_data": "font-mono text-sm tracking-tight text-primary"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Dashboard Control Room Mode: Dense, compact, structured.",
+    "grid_system": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 with gap-4 or gap-6.",
+    "padding": "Internal card padding should be p-4 or p-6 to prevent text collision with borders.",
+    "alignment": "Left-align data and text. Right-align numeric columns in tables for readability."
+  },
+  "components": {
+    "cards": "Flat background (surface color), 1px solid border (border/12), NO drop shadow. Square corners or rounded-sm (max 4px radius).",
+    "buttons": "Square or rounded-sm. High contrast. Primary CTA: bg-white text-black hover:bg-gray-200. Secondary: border border-white/20 text-white hover:bg-white/10.",
+    "tables": "Dense rows. border-b on rows. Monospace font for numerical columns. Right-align numbers.",
+    "inputs_and_forms": "Flat, 1px border. Focus ring: 2px solid white, no blur, square or rounded-sm.",
+    "badges": "Square (rounded-none). 1px border. High contrast text.",
+    "scrollbars": "Custom styled, thin, dark grey thumb, no gutter."
+  },
+  "motion": {
+    "transitions": "Fast and mechanical. `transition-all duration-150 ease-out`.",
+    "hover_effects": "Crisp border color shifts and subtle background lightening. Avoid 'lifting' (-translate-y).",
+    "live_feed": "New terminal messages should snap in or slide down quickly with minimal opacity fade."
+  },
+  "media": {
+    "login_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/aec04244-50b1-46a4-9f84-1e971299fcc0/images/6fa07fce7a3e9ab1349d028db0e82b8df4204ab20f3695b2625c7dee8435a524.png",
+      "description": "Abstract dark macro photography of computer server lights, high-contrast obsidian black, retro-futuristic data center.",
+      "usage": "Use as a full-bleed background on the Login Page with a dark overlay (`bg-black/60`). Place a glassmorphic login panel (`backdrop-blur-xl bg-black/40 border border-white/10`) centrally or left-aligned."
+    }
+  },
+  "icons": {
+    "library": "Phosphor Icons",
+    "installation": "yarn add @phosphor-icons/react",
+    "usage_rules": "Use regular or bold weights. Keep sizing consistent (e.g., 16px for inline, 20px for headers/nav)."
+  },
+  "accessibility": {
+    "contrast": "Strict APCA/WCAG AA adherence. Muted text must still be readable against #121214.",
+    "focus": "All focusable elements must have explicit `focus:ring-2 focus:ring-white focus:outline-none`.",
+    "testing": "All interactive elements MUST include `data-testid` in kebab-case format (e.g., `data-testid='agent-save-btn'`)."
+  },
+  "page_specific_instructions": {
+    "login_page": "Use the provided login_background. Strict typography. Center or right-side aligned heavy glassmorphism card.",
+    "layout_shell": "Persistent left sidebar navigation (border-r). Top header for global status and account metrics (border-b).",
+    "dashboard_grid": "Top row (col-span-12): Key metrics (Active Agents, 24h Volume, Total PnL). Middle row: Live Feed (col-span-8) + Sentiment/Stats (col-span-4).",
+    "live_message_feed": "Terminal style pane. Deep black background (`#000000`). Monospace font for timestamps and agent IDs. Colored text for actions (Green = Buy, Red = Sell).",
+    "agent_status_panel": "Grid of compact rows. Status dot (Green/Red/Grey) + Monospace ID + Agent Name. Inline sparkline or tiny badge for activity.",
+    "market_sentiment_gauge": "Brutalist linear stacked progress bar. Sharp segments, no gradients. Display clear % labels in mono font.",
+    "personality_editor": "Side drawer layout. Clean inputs. Monospace textareas for 'Prompt/System Instruction' fields.",
+    "command_center": "Input field styled like a CLI terminal prompt (e.g., `> _`). Monospace input. Submit via Enter key."
+  }
+}
